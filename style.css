@@ -675,108 +675,249 @@ section {
 }
 
 /* ============================================================
-   PRICING (Quanta-Style Cards)
+   PRICING — Premium Redesign
 ============================================================ */
+.pricing-section {
+    background: linear-gradient(180deg, var(--white) 0%, var(--gray-100) 100%);
+    position: relative;
+}
+
 .pricing-card {
     background: var(--white);
-    border-radius: var(--radius);
-    padding: 36px 28px;
-    border: 2px solid var(--gray-200);
-    transition: var(--transition);
+    border-radius: 22px;
+    padding: 0;
+    border: 1px solid var(--gray-200);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     height: 100%;
     position: relative;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
 .pricing-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-card);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(26, 122, 138, 0.15);
     border-color: var(--primary-light);
 }
 
-.pricing-card.featured {
-    border-color: var(--primary);
+/* card header */
+.pricing-header {
+    padding: 32px 28px 24px;
+    text-align: center;
+    position: relative;
 }
 
-.pricing-card.featured::before {
-    content: 'Paling Populer';
-    position: absolute;
-    top: 16px;
-    right: -30px;
-    background: var(--accent);
-    color: var(--white);
-    padding: 4px 40px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    transform: rotate(45deg);
+.pricing-header .plan-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 14px;
+    background: var(--primary-lighter);
+    color: var(--primary);
 }
 
-.pricing-card .plan-name {
-    font-size: 1.15rem;
-    font-weight: 700;
+.pricing-header .plan-name {
+    font-size: 1.2rem;
+    font-weight: 800;
     color: var(--navy);
     margin-bottom: 4px;
 }
 
-.pricing-card .plan-desc {
-    font-size: 0.85rem;
+.pricing-header .plan-desc {
+    font-size: 0.82rem;
     color: var(--gray-600);
-    margin-bottom: 18px;
+    margin-bottom: 0;
 }
 
-.pricing-card .price {
-    font-size: 2.1rem;
+/* price area */
+.pricing-price {
+    text-align: center;
+    padding: 0 28px 24px;
+    border-bottom: 1px dashed var(--gray-200);
+}
+
+.pricing-price .price {
+    font-size: 2.5rem;
     font-weight: 900;
     color: var(--navy);
-    margin-bottom: 2px;
+    margin-bottom: 0;
+    line-height: 1.2;
 }
 
-.pricing-card .price small {
+.pricing-price .price small {
     font-size: 0.85rem;
     font-weight: 500;
     color: var(--gray-400);
 }
 
-.pricing-card .price-monthly {
-    font-size: 0.82rem;
+.pricing-price .price-monthly {
+    font-size: 0.8rem;
     color: var(--gray-600);
-    margin-bottom: 22px;
+    margin-bottom: 0;
+    margin-top: 4px;
+}
+
+/* features */
+.pricing-body {
+    padding: 24px 28px;
+    flex: 1;
 }
 
 .pricing-card .features {
     list-style: none;
     padding: 0;
-    margin: 0 0 28px;
+    margin: 0;
 }
 
 .pricing-card .features li {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 7px 0;
+    padding: 8px 0;
     font-size: 0.88rem;
     color: var(--gray-800);
 }
 
 .pricing-card .features li i {
     color: var(--primary);
-    font-size: 0.9rem;
+    font-size: 1rem;
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* footer / CTA */
+.pricing-footer {
+    padding: 0 28px 28px;
+}
+
+/* ---- Featured / Popular Card ---- */
+.pricing-card.featured {
+    border: 2px solid var(--primary);
+    box-shadow: 0 8px 30px rgba(26, 122, 138, 0.18);
+    z-index: 2;
+}
+
+.pricing-card.featured .pricing-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--primary-dark) 100%);
+    position: relative;
+}
+
+.pricing-card.featured .pricing-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M20 20h-4v-4h4v4zm0-20h-4v4h4V0zM0 20h4v-4H0v4z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.pricing-card.featured .pricing-header .plan-icon {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--white);
+    position: relative;
+    z-index: 2;
+}
+
+.pricing-card.featured .pricing-header .plan-name {
+    color: var(--white);
+    position: relative;
+    z-index: 2;
+}
+
+.pricing-card.featured .pricing-header .plan-desc {
+    color: rgba(255, 255, 255, 0.7);
+    position: relative;
+    z-index: 2;
+}
+
+.pricing-card.featured:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 60px rgba(26, 122, 138, 0.25);
+}
+
+/* popular badge */
+.popular-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--accent);
+    color: var(--white);
+    padding: 5px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 10px;
+    animation: badgePulse 2.5s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(212, 168, 75, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(212, 168, 75, 0);
+    }
+}
+
+/* guarantee strip */
+.pricing-guarantee {
+    text-align: center;
+    padding: 14px 28px;
+    background: var(--gray-100);
+    border-top: 1px solid var(--gray-200);
+    font-size: 0.75rem;
+    color: var(--gray-600);
+    font-weight: 500;
+}
+
+.pricing-guarantee i {
+    color: var(--primary);
+    margin-right: 4px;
 }
 
 /* ============================================================
-   TESTIMONIALS
+   TESTIMONIALS — Swiper Slider
 ============================================================ */
+.testimonial-swiper {
+    padding-bottom: 50px;
+}
+
+.testimonial-swiper .swiper-slide {
+    height: auto;
+}
+
 .testimonial-card {
     background: var(--white);
     border-radius: var(--radius);
-    padding: 28px;
+    padding: 32px 28px;
     border: 1px solid var(--gray-200);
     transition: var(--transition);
     height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
 }
 
 .testimonial-card:hover {
     box-shadow: var(--shadow-card);
+    border-color: var(--primary-light);
+}
+
+.testi-quote-icon {
+    color: var(--primary-lighter);
+    font-size: 2.2rem;
+    line-height: 1;
+    margin-bottom: 8px;
 }
 
 .testimonial-card .stars {
@@ -791,27 +932,27 @@ section {
     color: var(--gray-600);
     font-size: 0.92rem;
     line-height: 1.7;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
     font-style: italic;
+    flex: 1;
 }
 
 .testimonial-card .author {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
+    border-top: 1px solid var(--gray-200);
+    padding-top: 18px;
+    margin-top: auto;
 }
 
-.author-avatar {
-    width: 46px;
-    height: 46px;
+.author-photo {
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
-    background: var(--primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--white);
-    font-weight: 700;
-    font-size: 0.95rem;
+    object-fit: cover;
+    border: 3px solid var(--primary-lighter);
+    flex-shrink: 0;
 }
 
 .author-info h6 {
@@ -824,6 +965,19 @@ section {
 .author-info span {
     font-size: 0.78rem;
     color: var(--gray-400);
+}
+
+.testi-pagination .swiper-pagination-bullet {
+    background: var(--primary);
+    opacity: 0.3;
+    width: 10px;
+    height: 10px;
+}
+
+.testi-pagination .swiper-pagination-bullet-active {
+    opacity: 1;
+    width: 28px;
+    border-radius: 5px;
 }
 
 /* ============================================================
