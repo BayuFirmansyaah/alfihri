@@ -1624,46 +1624,131 @@ section {
 /* ============================================================
    ALUR PENDAFTARAN / HOW IT WORKS
 ============================================================ */
-.step-card {
-    text-align: center;
+.alur-section {
+    background: linear-gradient(180deg, var(--white) 0%, rgba(92, 200, 213, 0.04) 100%);
+}
+
+.steps-timeline {
     position: relative;
 }
 
-.step-num {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: var(--primary);
-    color: var(--white);
+.steps-connector {
+    display: none;
+}
+
+@media (min-width: 992px) {
+    .steps-connector {
+        display: block;
+        position: absolute;
+        top: 52px;
+        left: 12.5%;
+        right: 12.5%;
+        height: 2px;
+        background: repeating-linear-gradient(90deg, var(--primary-light) 0, var(--primary-light) 8px, transparent 8px, transparent 16px);
+        z-index: 0;
+    }
+}
+
+.step-card-v2 {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    background: var(--white);
+    border-radius: 20px;
+    padding: 32px 20px 24px;
+    border: 1px solid var(--gray-200);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    height: 100%;
+}
+
+.step-card-v2:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(26, 122, 138, 0.12);
+    border-color: var(--primary-light);
+}
+
+.step-icon-wrap {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 18px;
+}
+
+.step-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 800;
-    font-size: 1.3rem;
-    margin: 0 auto 16px;
-    box-shadow: 0 4px 15px rgba(26, 122, 138, 0.25);
+    font-size: 1.8rem;
+    color: var(--white);
+    margin: 0 auto;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.25);
+    transition: all 0.4s ease;
 }
 
-.step-card h5 {
+.step-card-v2:hover .step-icon {
+    transform: scale(1.08) rotate(-3deg);
+}
+
+.step-icon-2 {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    box-shadow: 0 8px 24px rgba(13, 42, 63, 0.25);
+}
+
+.step-icon-3 {
+    background: linear-gradient(135deg, var(--accent), #E8C46A);
+    box-shadow: 0 8px 24px rgba(212, 168, 75, 0.25);
+}
+
+.step-icon-4 {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    box-shadow: 0 8px 24px rgba(26, 122, 138, 0.25);
+}
+
+.step-number {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--white);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.step-card-v2 h5 {
     font-weight: 700;
     color: var(--navy);
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     font-size: 1rem;
 }
 
-.step-card p {
+.step-desc {
     color: var(--gray-600);
-    font-size: 0.85rem;
-    margin: 0;
+    font-size: 0.84rem;
+    margin: 0 0 14px;
     line-height: 1.6;
 }
 
-.step-arrow {
-    position: absolute;
-    top: 30px;
-    right: -20px;
-    color: var(--gray-400);
-    font-size: 1.3rem;
+.step-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--primary-lighter);
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
 }
 
 /* ============================================================
